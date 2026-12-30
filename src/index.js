@@ -44,7 +44,7 @@ export const name = 'offpeak'
 // 不含 `settings`：本线的 settings 服务仍在（类 SettingsForms，有 describe()），
 // 但已无 register()/get()，我们从它消费不到任何东西，所以不声明这个依赖。
 // （会致命的是**客户端**缺失的 `settingsScope`，见 src/client/index.ts。）
-export const inject = ['agents', 'webServer', 'timer', 'commands', 'goals']
+export const inject = ['agents', 'webServer', 'std:timer', 'commands', 'goals']
 
 export { NS, DEFAULT_SETTINGS }
 export { MODES } from './time-policy.js'
@@ -594,8 +594,8 @@ export function apply(ctx, config = {}) {
     }
   }
 
-  ctx.effect(() => ctx.timer.interval(tick, 30_000), 'offpeak: tick')
-  ctx.effect(() => ctx.timer.interval(freeRunTick, 30_000), 'offpeak: free-run tick')
+  ctx.effect(() => ctx.std.timer.interval(tick, 30_000), 'offpeak: tick')
+  ctx.effect(() => ctx.std.timer.interval(freeRunTick, 30_000), 'offpeak: free-run tick')
   ctx.effect(() => () => { for (const id of [...freeRunTimers.keys()]) clearFreeRunTimer(id) }, 'offpeak: free-run timers')
   tick()
   restoreFreeRun()
